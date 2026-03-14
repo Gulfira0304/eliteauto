@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EliteAuto | The Pinnacle of Luxury</title>
+    
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Outfit:wght@100;300;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --platinum: #e5e4e2;
+            --gold-gradient: linear-gradient(135deg, #b8860b 0%, #f7e1a0 50%, #8a6d3b 100%);
+            --deep-black: #020202;
+            --accent-gold: #d4af37;
+            --glass-white: rgba(255, 255, 255, 0.03);
+            --transition-smooth: all 0.8s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background-color: var(--deep-black); color: #fff; font-family: 'Outfit', sans-serif; overflow-x: hidden; }
+        h1, h2, .brand-name { font-family: 'Cinzel Decorative', cursive; }
+        /* Luxury Preloader */
+        #preloader {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: #000; z-index: 10000; display: flex; justify-content: center; align-items: center;
+        }
+        .diamond-loader { width: 100px; height: 100px; border: 2px solid var(--accent-gold); transform: rotate(45deg); animation: spin 2s infinite linear; }
+        @keyframes spin { 100% { transform: rotate(405deg); } }
+        /* Header */
+        header {
+            position: fixed; top: 0; width: 100%; padding: 35px 8%;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 1000; transition: var(--transition-smooth);
+        }
+        header.scrolled { background: rgba(0,0,0,0.98); padding: 15px 8%; border-bottom: 1px solid rgba(212, 175, 55, 0.2); }
+        .logo { font-size: 32px; color: #fff; text-decoration: none; display: flex; align-items: center; gap: 15px; }
+        .logo span { background: var(--gold-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        /* Hero with Parallax */
+        .hero {
+            height: 100vh; overflow: hidden; position: relative;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+        }
+        .hero-bg {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.9)), 
+                        url('merc.jpg') center/cover;
+            z-index: -1; transform: scale(1.1);
+        }
+        .hero h1 { font-size: clamp(3rem, 12vw, 8rem); letter-spacing: 20px; text-align: center; margin-bottom: 10px; }
+        .hero p { letter-spacing: 12px; color: var(--accent-gold); text-transform: uppercase; font-weight: 100; }
+        /* Filter */
+        .filter-nav { padding: 120px 8% 40px; text-align: center; }
+        .filter-list { display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; list-style: none; }
+        .filter-btn { 
+            cursor: pointer; font-size: 14px; letter-spacing: 4px; opacity: 0.4; 
+            transition: 0.5s; position: relative; padding-bottom: 10px;
+        }
+        .filter-btn.active, .filter-btn:hover { opacity: 1; color: var(--accent-gold); }
+        .filter-btn.active::after { content: ''; position: absolute; bottom: 0; left: 50%; width: 50px; height: 1px; background: var(--accent-gold); transform: translateX(-50%); }
+        /* Grid & Cards */
+        .car-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 50px; padding: 40px 8% 120px; }
+        .car-card { 
+            background: var(--glass-white); border: 1px solid rgba(255,255,255,0.05);
+            position: relative; transition: var(--transition-smooth);
+        }
+        .car-card:hover { border-color: var(--accent-gold); box-shadow: 0 30px 60px rgba(0,0,0,0.5); }
+        .img-wrap { height: 280px; overflow: hidden; }
+        .img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: 1.5s ease; }
+        .car-card:hover .img-wrap img { transform: scale(1.1) rotate(2deg); }
+        .car-body { padding: 35px; }
+        .car-title { font-size: 1.8rem; font-family: 'Outfit'; font-weight: 600; margin-bottom: 10px; }
+        .car-price { color: var(--accent-gold); font-size: 1.4rem; font-weight: 300; }
+        .vip-tag { position: absolute; top: 20px; right: 20px; background: var(--gold-gradient); color: #000; padding: 5px 15px; font-size: 10px; font-weight: 900; letter-spacing: 2px; }
+        /* Luxury Contact Form */
+        .reservation { background: #050505; padding: 120px 8%; display: grid; grid-template-columns: 1fr 1fr; gap: 100px; align-items: center; }
+        .reserve-input { 
+            width: 100%; background: transparent; border: none; border-bottom: 1px solid #222; 
+            padding: 20px 0; color: #fff; font-size: 16px; margin-bottom: 30px; outline: none; transition: 0.5s;
+        }
+        .reserve-input:focus { border-color: var(--accent-gold); }
+
+        .btn-reserve {
+            padding: 20px 60px; background: var(--gold-gradient); border: none; 
+            color: #000; font-weight: 900; letter-spacing: 3px; cursor: pointer; transition: 0.5s;
+        }
+        .btn-reserve:hover { transform: scale(1.05); box-shadow: 0 0 40px rgba(212, 175, 55, 0.4); }
+
+        footer { text-align: center; padding: 60px; border-top: 1px solid #111; font-size: 12px; letter-spacing: 5px; color: #444; }
+    </style>
+</head>
+<body>
+
+    <div id="preloader">
+        <div class="diamond-loader"></div>
+    </div>
+
+    <header id="navbar">
+        <a href="#" class="logo"><span><i class="fa-solid fa-feather-pointed"></i> ELITE</span>AUTO</a>
+        <nav>
+            <ul style="display: flex; list-style: none; gap: 40px; font-size: 11px; letter-spacing: 3px;">
+                <li><a href="#hero" style="color:#fff; text-decoration:none;">ESTATE</a></li>
+                <li><a href="#collection" style="color:#fff; text-decoration:none;">FLEET</a></li>
+                <li><a href="#contact" style="color:#fff; text-decoration:none;">RESERVE</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="hero">
+        <div class="hero-bg"></div>
+        <h1 data-aos="fade-up">MAYBACH</h1>
+        <p data-aos="fade-up" data-aos-delay="300">Defining New Standards of Luxury</p>
+    </section>
+
+    <section class="filter-nav" id="collection">
+        <ul class="filter-list" data-aos="fade-up">
+            <li class="filter-btn active" onclick="updateFleet('all', this)">ALL ASSETS</li>
+            <li class="filter-btn" onclick="updateFleet('sedan', this)">ULTRA SEDAN</li>
+            <li class="filter-btn" onclick="updateFleet('suv', this)">ROYAL SUV</li>
+            <li class="filter-btn" onclick="updateFleet('hyper', this)">HYPER-SONIC</li>
+        </ul>
+    </section>
+
+    <div class="car-grid" id="fleet-container">
+        </div>
+
+    <section class="reservation" id="contact">
+        <div data-aos="fade-right">
+            <h2 style="font-size: 4rem; line-height: 1.1; margin-bottom: 40px;">PRIVATE <br><span style="color:var(--accent-gold)">CONCIERGE</span></h2>
+            <p style="color: #555; font-size: 1.2rem; line-height: 1.8;">EliteAuto concierge xizmati sizning har bir talabingizni inobatga oladi. VIP xarid yoki shaxsiy yetkazib berish xizmati 24/7 rejimida.</p>
+        </div>
+        <form data-aos="fade-left">
+            <input type="text" class="reserve-input" placeholder="NAME">
+            <input type="tel" class="reserve-input" placeholder="PHONE">
+            <select class="reserve-input" id="car-dropdown" style="background: #000;">
+                <option disabled selected>CHOOSE YOUR ASSET</option>
+            </select>
+            <button type="submit" class="btn-reserve">ACQUIRE NOW</button>
+        </form>
+    </section>
+
+    <footer>ELITEAUTO &copy; 2026 | THE EMPEROR'S CHOICE</footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1500 });
+
+        // MASTER FLEET: 50+ Models
+        const masterFleet = [
+            // MAYBACH & LUXURY SUV (18)
+            { name: "Maybach GLS 600", type: "suv", price: "$250,000", img: "maybach.jpg", vip: true },
+            { name: "Maybach S680 Virgil Abloh", type: "sedan", price: "$500,000", img: "abloh.jpg", vip: true },
+            { name: "Brabus G900 Rocket", type: "suv", price: "$650,000", img: "brabus.jpg", vip: true },
+            { name: "Rolls-Royce Ghost Zenith", type: "sedan", price: "$420,000", img: "ghost.jpg", vip: true },
+            { name: "Lamborghini Urus Mansory", type: "suv", price: "$480,000", img: "https://images.unsplash.com/photo-1614200187524-dc4b892acf16?q=80&w=800", vip: true },
+            { name: "Bentley Bentayga Azure", type: "suv", price: "$280,000", img: "bentayga.jpg", vip: false },
+            { name: "Range Rover Autobiography", type: "suv", price: "$185,000", img: "https://images.unsplash.com/photo-1606611013016-969c19ba27bb?q=80&w=800", vip: false },
+            { name: "Cadillac Escalade IQ", type: "suv", price: "$140,000", img: "escalade.jpg", vip: false },
+            { name: "BMW XM Label Red", type: "suv", price: "$195,000", img: "https://images.unsplash.com/photo-1556189250-72ba954cfc2b?q=80&w=800", vip: true },
+            { name: "Aston Martin DBX707", type: "suv", price: "$245,000", img: "aston.jpg", vip: true },
+            { name: "Ferrari Purosangue V12", type: "suv", price: "$410,000", img: "https://images.unsplash.com/photo-1592198084033-aade902d1aae?q=80&w=800", vip: true },
+            { name: "Audi RSQ8 Vorsteiner", type: "suv", price: "$160,000", img: "audivorsteiner.jpg", vip: false },
+            { name: "Lexus LX600 Executive", type: "suv", price: "$145,000", img: "https://images.unsplash.com/photo-1616788494707-ec28f08d05a1?q=80&w=800", vip: false },
+            { name: "Maserati Levante Trofeo", type: "suv", price: "$165,000", img: "maserati.jpg", vip: false },
+            { name: "Porsche Cayenne Turbo GT", type: "suv", price: "$210,000", img: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=800", vip: true },
+            { name: "Toyota LC300 GR Sport", type: "suv", price: "$130,000", img: "toyota300.jpg", vip: false },
+            { name: "Lincoln Navigator L", type: "suv", price: "$120,000", img: "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?q=80&w=800", vip: false },
+            { name: "Jeep Grand Wagoneer", type: "suv", price: "$115,000", img: "https://images.unsplash.com/photo-1592198084033-aade902d1aae?q=80&w=800", vip: false },
+
+            // HYPER & SPORT (16)
+            { name: "Bugatti Mistral", type: "hyper", price: "$5.0M", img: "https://images.unsplash.com/photo-1600712242805-5f78671b24da?q=80&w=800", vip: true },
+            { name: "Koenigsegg Gemera", type: "hyper", price: "$1.7M", img: "https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?q=80&w=800", vip: true },
+            { name: "Ferrari Daytona SP3", type: "hyper", price: "$2.2M", img: "https://images.unsplash.com/photo-1592198084033-aade902d1aae?q=80&w=800", vip: true },
+            { name: "Pagani Utopia", type: "hyper", price: "$2.5M", img: "https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?q=80&w=800", vip: true },
+            { name: "McLaren Solus GT", type: "hyper", price: "$3.0M", img: "https://images.unsplash.com/photo-1621135802920-133df287f89c?q=80&w=800", vip: true },
+            { name: "Hennessey Venom F5", type: "hyper", price: "$2.1M", img: "venom.jpg", vip: true },
+            { name: "Rimac Nevera Time Attack", type: "hyper", price: "$2.3M", img: "https://images.unsplash.com/photo-1619767886558-efdc259cde1a?q=80&w=800", vip: true },
+            { name: "Aston Martin Valkyrie AMR", type: "hyper", price: "$3.5M", img: "valkyre.jpg", vip: true },
+            { name: "Nissan GT-R T-Spec", type: "hyper", price: "$165,000", img: "https://images.unsplash.com/photo-1580273916550-e323be2ae537?q=80&w=800", vip: false },
+            { name: "Lamborghini Revuelto V12", type: "hyper", price: "$610,000", img: "https://images.unsplash.com/photo-1614200187524-dc4b892acf16?q=80&w=800", vip: true },
+            { name: "Porsche 911 S/T", type: "hyper", price: "$290,000", img: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=800", vip: true },
+            { name: "Maserati MC20 Cielo", type: "hyper", price: "$270,000", img: "mc20.jpg", vip: true },
+            { name: "Ford GT Heritage Edition", type: "hyper", price: "$550,000", img: "heritage.jpg", vip: true },
+            { name: "Lotus Evija", type: "hyper", price: "$2.3M", img: "https://images.unsplash.com/photo-1619767886558-efdc259cde1a?q=80&w=800", vip: true },
+            { name: "Zenvo TSR-GT", type: "hyper", price: "$1.9M", img: "https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?q=80&w=800", vip: true },
+            { name: "Gordon Murray T.50", type: "hyper", price: "$2.6M", img: "https://images.unsplash.com/photo-1621135802920-133df287f89c?q=80&w=800", vip: true },
+
+            // SEDAN & OTHERS (16+)
+            { name: "BMW M5 CS F90", type: "sedan", price: "$148,000", img: "https://images.unsplash.com/photo-1555353540-64580b51c258?q=80&w=800", vip: true },
+            { name: "Lucid Air Sapphire", type: "sedan", price: "$249,000", img: "https://images.unsplash.com/photo-1619767886558-efdc259cde1a?q=80&w=800", vip: true },
+            { name: "Audi RS6 Performance", type: "sedan", price: "$135,000", img: "https://images.unsplash.com/photo-1606152421802-db97b9c7a11b?q=80&w=800", vip: false },
+            { name: "Rolls-Royce Spectre", type: "sedan", price: "$430,000", img: "rollsroys.jpg", vip: true },
+            { name: "Bentley Mulsanne WO", type: "sedan", price: "$350,000", img: "muslanne.jpg", vip: true },
+            { name: "Mercedes EQS 53 AMG", type: "sedan", price: "$150,000", img: "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?q=80&w=800", vip: false },
+            { name: "Porsche Taycan Turbo S", type: "sedan", price: "$195,000", img: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=800", vip: true },
+            { name: "BMW 760i Protection", type: "sedan", price: "$210,000", img: "https://images.unsplash.com/photo-1556189250-72ba954cfc2b?q=80&w=800", vip: true },
+            { name: "Genesis G90 LWB", type: "sedan", price: "$105,000", img: "genesis.jpg", vip: false },
+            { name: "Alpina B8 Gran Coupe", type: "sedan", price: "$150,000", img: "https://images.unsplash.com/photo-1555353540-64580b51c258?q=80&w=800", vip: true },
+            { name: "Cadillac CT5-V Blackwing", type: "sedan", price: "$100,000", img: "blackwing.jpg", vip: false },
+            { name: "Jaguar XJ Electric", type: "sedan", price: "$120,000", img: "https://images.unsplash.com/photo-1611016186353-9af58c69a533?q=80&w=800", vip: false },
+            { name: "Lexus IS 500 F", type: "sedan", price: "$85,000", img: "https://images.unsplash.com/photo-1616788494707-ec28f08d05a1?q=80&w=800", vip: false },
+            { name: "Volvo S90 Excellence", type: "sedan", price: "$90,000", img: "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?q=80&w=800", vip: false },
+            { name: "Hongqi L5", type: "sedan", price: "$800,000", img: "https://images.unsplash.com/photo-1606152421802-db97b9c7a11b?q=80&w=800", vip: true },
+            { name: "Chrysler 300C Final", type: "sedan", price: "$65,000", img: "chrysler.jpg", vip: false }
+        ];
+
+        function renderFleet(items) {
+            const container = document.getElementById('fleet-container');
+            const select = document.getElementById('car-dropdown');
+            container.innerHTML = '';
+            
+            items.forEach((car, index) => {
+                container.innerHTML += `
+                    <div class="car-card" data-aos="fade-up" data-aos-delay="${(index % 3) * 100}">
+                        ${car.vip ? '<div class="vip-tag">VIP STATUS</div>' : ''}
+                        <div class="img-wrap">
+                            <img src="${car.img}" alt="${car.name}">
+                        </div>
+                        <div class="car-body">
+                            <h3 class="car-title">${car.name}</h3>
+                            <p class="car-price">${car.price}</p>
+                            <p style="font-size: 10px; color: #333; margin-top: 15px; letter-spacing: 2px;">ELITE SELECTION</p>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // Fill Dropdown
+        masterFleet.forEach(car => {
+            document.getElementById('car-dropdown').innerHTML += `<option>${car.name}</option>`;
+        });
+
+        function updateFleet(type, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const data = type === 'all' ? masterFleet : masterFleet.filter(c => c.type === type);
+            renderFleet(data);
+        }
+
+        window.onscroll = () => {
+            const nav = document.getElementById('navbar');
+            const bg = document.querySelector('.hero-bg');
+            if (window.scrollY > 50) nav.classList.add('scrolled');
+            else nav.classList.remove('scrolled');
+            
+            // Parallax Effect
+            bg.style.transform = `scale(1.1) translateY(${window.scrollY * 0.4}px)`;
+        };
+
+        window.onload = () => {
+            renderFleet(masterFleet);
+            setTimeout(() => {
+                document.getElementById('preloader').style.display = 'none';
+            }, 1000);
+        };
+    </script>
+</body>
+</html>
